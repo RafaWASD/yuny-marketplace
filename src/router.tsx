@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "./layout/RootLayout";
 import Home from "./pages/Home";
-import Products from "./pages/Products";
+import Products from "./pages/ProductDetail";
 import BuyPoints from "./pages/BuyPoints";
 import Redeem from "./pages/Redeem";
 import Checkout from "./pages/Checkout";
