@@ -3,6 +3,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { Pagination } from 'swiper/modules';
 
 export default function Home() {
   const products = [
@@ -75,17 +77,19 @@ export default function Home() {
         {/* <p className="mb-6">Listado básico de produtos </p> */}
   <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 48px' }}>
           <Swiper
-            modules={[Navigation]}
+            modules={[Navigation, Pagination]}
             spaceBetween={32}
             slidesPerView={1}
             navigation
+            pagination={{ clickable: true }}
             breakpoints={{
               640: { slidesPerView: 1 },
               768: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
               1280: { slidesPerView: 4 },
             }}
-            className="!pb-10"
+            className="!pb-10 custom-swiper"
+            loop={true}
           >
             {products.map((p) => (
               <SwiperSlide key={p.id} style={{ padding: '0 12px' }}>

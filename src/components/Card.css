@@ -1,3 +1,42 @@
+/* Swiper custom arrows and dots */
+.custom-swiper .swiper-button-next,
+.custom-swiper .swiper-button-prev {
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+	color: #1a2947;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	border: 2px solid #e0e0e0;
+	transition: background 0.2s, color 0.2s;
+}
+.custom-swiper .swiper-button-next:hover,
+.custom-swiper .swiper-button-prev:hover {
+	background: #ffa726;
+	color: #fff;
+}
+.custom-swiper .swiper-button-next:after,
+.custom-swiper .swiper-button-prev:after {
+	font-size: 22px;
+}
+.custom-swiper .swiper-pagination-bullets {
+	bottom: -18px;
+}
+.custom-swiper .swiper-pagination-bullet {
+	background: #e0e0e0;
+	opacity: 1;
+	width: 12px;
+	height: 12px;
+	margin: 0 4px !important;
+	transition: background 0.2s;
+}
+.custom-swiper .swiper-pagination-bullet-active {
+	background: #ffa726;
+}
 /* Card container */
 .card {
 	background: #fff;
