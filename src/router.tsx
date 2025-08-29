@@ -15,8 +15,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "products", element: <Products /> },
-      { path: "buy-points", element: <BuyPoints /> },
-      { path: "redeem", element: <Redeem /> },
+      { path: "buy-points", element: <BuyPoints /> }, 
+      { path: "redeem", element: <Redeem /> }, 
       { path: "checkout", element: <Checkout /> },
     ],
   },

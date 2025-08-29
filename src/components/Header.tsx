@@ -1,6 +1,7 @@
 // Si tienes un componente Button, importa aquí. Si no, usa un botón estándar.
 // import { Button } from '@/components/ui/button';
 import { Search, ShoppingCart, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function Header() {
   return (
@@ -43,12 +44,12 @@ export default function Header() {
         {/* Navigation Menu */}
         <nav className="border-t border-gray-200">
           <div className="flex space-x-8 py-4">
-            <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Inicio</a>
+            <Link to="/" className="text-gray-800 hover:text-purple-600 font-medium">Inicio</Link>
             {/* <a href="#pontos" className="text-gray-700 hover:text-purple-600 font-medium">Tipos de Pontos</a> */}
             {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Juntar Pontos</a> */}
             {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Marketplace</a> */}
             {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Conversões</a> */}
-            <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Comprar Pontos</a>
+            <Link to="/buy-points" className="text-gray-800 hover:text-purple-600 font-medium">Comprar Pontos</Link>
           </div>
         </nav>
       </div>
