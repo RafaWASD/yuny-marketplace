@@ -1,23 +1,74 @@
+
 import { createBrowserRouter } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import RootLayout from "./layout/RootLayout";
-import Home from "./pages/Home";
-import Products from "./pages/ProductDetail";
-import BuyPoints from "./pages/BuyPoints";
-import Redeem from "./pages/Redeem";
-import Checkout from "./pages/Checkout";
-import NotFound from "./pages/NotFound";
+
+const Home = lazy(() => import("./pages/Home"));
+const Products = lazy(() => import("./pages/ProductDetail"));
+const BuyPoints = lazy(() => import("./pages/BuyPoints"));
+const Redeem = lazy(() => import("./pages/Redeem"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const Cart = lazy(() => import("./pages/Cart"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
-    errorElement: <NotFound />,
+    errorElement: (
+      <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+        <NotFound />
+      </Suspense>
+    ),
     children: [
-      { index: true, element: <Home /> },
-      { path: "products", element: <Products /> },
-      { path: "buy-points", element: <BuyPoints /> }, 
-      { path: "redeem", element: <Redeem /> }, 
-      { path: "checkout", element: <Checkout /> },
+      {
+        index: true,
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <Home />
+          </Suspense>
+        ),
+      },
+      {
+        path: "products",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <Products />
+          </Suspense>
+        ),
+      },
+      {
+        path: "buy-points",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <BuyPoints />
+          </Suspense>
+        ),
+      },
+      {
+        path: "redeem",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <Redeem />
+          </Suspense>
+        ),
+      },
+      {
+        path: "cart",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <Cart />
+          </Suspense>
+        ),
+      },
+      {
+        path: "checkout",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <Checkout />
+          </Suspense>
+        ),
+      },
     ],
   },
 ]);

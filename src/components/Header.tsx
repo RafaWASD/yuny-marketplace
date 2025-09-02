@@ -1,13 +1,49 @@
-// Si tienes un componente Button, importa aquí. Si no, usa un botón estándar.
-// import { Button } from '@/components/ui/button';
+import { useState, useRef, useEffect } from 'react';
+import { Button } from "./ui/button";
 import { Search, ShoppingCart, User } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import { useGlobal } from '../context/GlobalContext';
+import CartPreview from './CartPreview';
+import UserPreview from './UserPreview';
 
 export default function Header() {
+  const [showCart, setShowCart] = useState(false);
+  const cartBtnRef = useRef<HTMLButtonElement>(null);
+  const cartPreviewRef = useRef<HTMLDivElement>(null);
+  const { user, setUser } = useGlobal();
+  const [showUser, setShowUser] = useState(false);
+  const userBtnRef = useRef<HTMLButtonElement>(null);
+  const userPreviewRef = useRef<HTMLDivElement>(null);
+
+  // Cierra el preview si se hace click fuera
+  // Cierra el preview si se hace click fuera (carrito o usuario)
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (
+        cartPreviewRef.current &&
+        !cartPreviewRef.current.contains(e.target as Node) &&
+        cartBtnRef.current &&
+        !cartBtnRef.current.contains(e.target as Node)
+      ) {
+        setShowCart(false);
+      }
+      if (
+        userPreviewRef.current &&
+        !userPreviewRef.current.contains(e.target as Node) &&
+        userBtnRef.current &&
+        !userBtnRef.current.contains(e.target as Node)
+      ) {
+        setShowUser(false);
+      }
+    }
+    if (showCart || showUser) document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [showCart, showUser]);
+
   return (
     <header className="bg-white shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+  <div className="flex items-center justify-between h-16 relative">
           {/* Logo */}
           <div className="flex items-center">
             <div className="text-2xl font-bold text-purple-600">
@@ -29,27 +65,88 @@ export default function Header() {
 
           {/* Right side buttons */}
           <div className="flex items-center space-x-4">
-            {/* Si tienes un componente Button, reemplaza el siguiente botón */}
-            <button className="text-purple-600 border border-purple-600 hover:bg-purple-50 px-4 py-2 rounded-lg font-semibold">Criar Conta</button>
-            <button className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-semibold">Fazer Login</button>
-            <button className="p-2 text-gray-600 hover:text-purple-600">
+            {user && (
+              <div className="flex items-center gap-2 bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full font-semibold text-sm ml-2">
+                <span>Pontos:</span>
+                <span>{user.points.toLocaleString('pt-BR')}</span>
+              </div>
+            )}
+            
+            {!user && (
+              <>
+                <Button
+                  className="border-purple-600 text-purple-600 bg-white hover:bg-purple-50 hover:text-purple-700 border px-4 py-2"
+                  style={{ borderWidth: 1, backgroundColor: '#fff' }}
+                  onClick={() => setUser(null)}
+                >
+                  Criar Conta
+                </Button>
+                <Button
+                  className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2"
+                  style={{ backgroundColor: '#9333ea', color: 'white' }}
+                  onClick={() => setUser({
+                    id: '1',
+                    name: 'João da Silva',
+                    email: 'joao@yuny.com',
+                    points: 12345
+                  })}
+                >
+                  Fazer Login
+                </Button>
+              </>
+            )}
+            <button
+              ref={userBtnRef}
+              className="p-2 text-gray-600 hover:text-purple-600 relative"
+              aria-label="Usuário"
+              onClick={() => setShowUser((v) => !v)}
+            >
               <User className="h-6 w-6" />
             </button>
-            <button className="p-2 text-gray-600 hover:text-purple-600">
+            {showUser && (
+              <div ref={userPreviewRef} style={{ position: 'absolute', top: '110%', right: 56 }}>
+                <UserPreview onClose={() => setShowUser(false)} />
+              </div>
+            )}
+            <button
+              ref={cartBtnRef}
+              className="p-2 text-gray-600 hover:text-purple-600 relative"
+              aria-label="Ver carrinho"
+              onClick={() => setShowCart((v) => !v)}
+            >
               <ShoppingCart className="h-6 w-6" />
             </button>
+            {showCart && (
+              <div ref={cartPreviewRef} style={{ position: 'absolute', top: '110%', right: 0 }}>
+                <CartPreview onClose={() => setShowCart(false)} />
+              </div>
+            )}
           </div>
         </div>
 
         {/* Navigation Menu */}
         <nav className="border-t border-gray-200">
           <div className="flex space-x-8 py-4">
-            <Link to="/" className="text-gray-800 hover:text-purple-600 font-medium">Inicio</Link>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
+              }
+            >
+              Inicio
+            </NavLink>
             {/* <a href="#pontos" className="text-gray-700 hover:text-purple-600 font-medium">Tipos de Pontos</a> */}
             {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Juntar Pontos</a> */}
             {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Marketplace</a> */}
             {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Conversões</a> */}
-            <Link to="/buy-points" className="text-gray-800 hover:text-purple-600 font-medium">Comprar Pontos</Link>
+            <NavLink
+              to="/buy-points"
+              className={({ isActive }) =>
+                `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
+              }
+            >
+              Comprar Pontos
+            </NavLink>
           </div>
         </nav>
       </div>

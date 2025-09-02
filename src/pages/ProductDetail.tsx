@@ -76,11 +76,11 @@ export default function Products() {
         {productos.map((p) => (
           <ProductCard
             key={p.id}
+            id={p.id}
             image={p.image}
             name={p.name}
             description={p.description}
             price={p.price}
-            onAddToCart={() => alert(`Agregado ${p.name} al carrito!`)}
           />
         ))}
       </div>

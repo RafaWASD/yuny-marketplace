@@ -1,13 +1,16 @@
 import "./Card.css"
+import { useGlobal } from '../context/GlobalContext';
+
 interface ProductCardProps {
+  id: number;
   image: string;
   name: string;
   description: string;
   price: number;
-  onAddToCart: () => void;
 }
 
-export default function Card({ image, name, description, price, onAddToCart }: ProductCardProps) {
+export default function Card({ id, image, name, description, price }: ProductCardProps) {
+  const { addToCart } = useGlobal();
   return (
     <div className="card">
       <img src={image} alt={name} className="card-image" />
@@ -16,7 +19,10 @@ export default function Card({ image, name, description, price, onAddToCart }: P
         <p className="card-description">{description}</p>
         <div className="card-footer">
           <span className="card-price">${price}</span>
-          <button className="card-button" onClick={onAddToCart}>
+          <button
+            className="card-button"
+            onClick={() => addToCart({ id, name, price, image, quantity: 1 })}
+          >
             Agregar
           </button>
         </div>

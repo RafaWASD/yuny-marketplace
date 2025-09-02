@@ -4,36 +4,21 @@ export default function BuyPoints() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Columna izquierda */}
         <div>
-          <h1 className="text-4xl text-gradient-to-r from-blue-900 to-blue-700 font-extrabold mb-6">Comprar pontos</h1>
-          {/* Alerta */}
-          <div className="flex items-start bg-blue-100 border border-blue-200 rounded-lg p-4 mb-8 text-sm relative">
-            <span className="mr-3 mt-1 text-blue-500">💡</span>
-            <div>
-              <span className="font-bold">Dica pra você que vai transferir os pontos.</span><br />
-              <span className="text-gray-700">Confira qual o mínimo de pontos da transferência na página do parceiro para saber quantos pontos você precisa comprar.</span>
-            </div>
-            <button className="absolute right-3 top-3 text-blue-400 hover:text-blue-600">×</button>
-          </div>
+          <h1 className="text-4xl font-extrabold mb-6 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent">Comprar pontos</h1>
 
-          {/* Para quem */}
-          <div className="mb-6">
-            <div className="font-bold text-lg mb-2">Pra quem você quer comprar os pontos?</div>
-            <div className="flex gap-6">
-              <label className="flex items-center cursor-pointer">
-                <input type="radio" name="destino" defaultChecked className="accent-purple-600 w-5 h-5" />
-                <span className="ml-2 font-semibold text-purple-600">Pra mim</span>
-              </label>
-              <label className="flex items-center cursor-pointer">
-                <input type="radio" name="destino" className="accent-purple-600 w-5 h-5" />
-                <span className="ml-2 font-semibold text-gray-400">Pra outra pessoa</span>
-              </label>
-            </div>
-          </div>
+
 
           {/* Quantos pontos */}
-          <div className="mb-8">
-            <div className="font-bold text-lg mb-2">Quantos pontos você quer comprar?</div>
-            <input type="number" placeholder="Insira a quantidade de pontos" className="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg focus:ring-2 focus:ring-purple-400 focus:border-transparent mb-2" />
+          <div className="mb-8" style={{ paddingTop: '4%' }}>
+            <div className="font-bold text-gray-600 text-lg mb-2" style={{ marginTop: '4%' }}>Quantos pontos você quer comprar?</div>
+            <input
+              type="number"
+              placeholder="Insira a quantidade de pontos"
+              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-lg focus:ring-2 focus:ring-purple-400 focus:border-transparent mb-2 bg-white appearance-none placeholder-gray-400"
+              style={{ WebkitAppearance: 'none', MozAppearance: 'textfield' }}
+              min={1000}
+              step={1000}
+            />
             <div className="text-xs text-gray-500 mb-2">Mínimo 1.000 pontos | Máximo 2.000.000 pontos<br />Você deve comprar os pontos em múltiplos de 1.000</div>
             <div className="flex flex-wrap gap-3 mt-2">
               {[1000, 5000, 10000, 50000].map((v) => (
