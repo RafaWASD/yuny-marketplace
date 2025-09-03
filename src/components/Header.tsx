@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from "./ui/button";
 import { Search, ShoppingCart, User } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useGlobal } from '../context/GlobalContext';
 import CartPreview from './CartPreview';
 import UserPreview from './UserPreview';
 
 export default function Header() {
+  const navigate = useNavigate();
   const [showCart, setShowCart] = useState(false);
   const cartBtnRef = useRef<HTMLButtonElement>(null);
   const cartPreviewRef = useRef<HTMLDivElement>(null);
@@ -84,12 +85,7 @@ export default function Header() {
                 <Button
                   className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2"
                   style={{ backgroundColor: '#9333ea', color: 'white' }}
-                  onClick={() => setUser({
-                    id: '1',
-                    name: 'João da Silva',
-                    email: 'joao@yuny.com',
-                    points: 12345
-                  })}
+                  onClick={() => navigate('/login')}
                 >
                   Fazer Login
                 </Button>

@@ -9,6 +9,8 @@ const BuyPoints = lazy(() => import("./pages/BuyPoints"));
 const Redeem = lazy(() => import("./pages/Redeem"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Cart = lazy(() => import("./pages/Cart"));
+
+const Login = lazy(() => import("./pages/Login"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export const router = createBrowserRouter([
@@ -42,6 +44,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
             <BuyPoints />
+          </Suspense>
+        ),
+      },
+      {
+        path: "login",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <Login />
           </Suspense>
         ),
       },
