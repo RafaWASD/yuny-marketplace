@@ -1,4 +1,8 @@
+import { useState } from "react";
+
 export default function BuyPoints() {
+  const [points, setPoints] = useState(1000);
+  const handleAddPoints = (v: number) => setPoints((prev) => Math.max(1000, prev + v));
   return (
     <div className="min-h-[80vh] bg-gray-50 flex flex-col justify-center py-8">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -13,8 +17,10 @@ export default function BuyPoints() {
             <div className="font-bold text-gray-600 text-lg mb-2" style={{ marginTop: '4%' }}>Quantos pontos você quer comprar?</div>
             <input
               type="number"
+              value={points}
+              onChange={e => setPoints(Math.max(1000, Number(e.target.value)))}
               placeholder="Insira a quantidade de pontos"
-              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-lg focus:ring-2 focus:ring-purple-400 focus:border-transparent mb-2 bg-white appearance-none placeholder-gray-400"
+              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-lg focus:ring-2 focus:ring-purple-400 focus:border-transparent mb-2 bg-white appearance-none placeholder-gray-400 text-gray-700"
               style={{ WebkitAppearance: 'none', MozAppearance: 'textfield' }}
               min={1000}
               step={1000}
@@ -22,7 +28,14 @@ export default function BuyPoints() {
             <div className="text-xs text-gray-500 mb-2">Mínimo 1.000 pontos | Máximo 2.000.000 pontos<br />Você deve comprar os pontos em múltiplos de 1.000</div>
             <div className="flex flex-wrap gap-3 mt-2">
               {[1000, 5000, 10000, 50000].map((v) => (
-                <button key={v} className="px-5 py-2 rounded-full border border-purple-500 text-purple-600 font-bold bg-white hover:bg-purple-50 transition">+ {v.toLocaleString('pt-BR')}</button>
+                <button
+                  key={v}
+                  type="button"
+                  className="px-5 py-2 rounded-full border border-purple-500 text-purple-600 font-bold bg-white hover:bg-purple-50 transition"
+                  onClick={() => handleAddPoints(v)}
+                >
+                  + {v.toLocaleString('pt-BR')}
+                </button>
               ))}
             </div>
           </div>

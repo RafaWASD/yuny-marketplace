@@ -11,7 +11,7 @@ export default function Header() {
   const [showCart, setShowCart] = useState(false);
   const cartBtnRef = useRef<HTMLButtonElement>(null);
   const cartPreviewRef = useRef<HTMLDivElement>(null);
-  const { user, setUser } = useGlobal();
+  const { user, setUser, cart } = useGlobal();
   const [showUser, setShowUser] = useState(false);
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const userPreviewRef = useRef<HTMLDivElement>(null);
@@ -37,13 +37,45 @@ export default function Header() {
         setShowUser(false);
       }
     }
-    if (showCart || showUser) document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
+    // Compensar el ancho del scrollbar solo si el body tiene overflow: hidden
+    if (showCart || showUser) {
+      document.addEventListener('mousedown', handleClick);
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      const bodyHasHidden = getComputedStyle(document.body).overflow === 'hidden';
+      if (bodyHasHidden && scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+    } else {
+      document.body.style.paddingRight = '';
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      document.body.style.paddingRight = '';
+    };
+  }, [showCart, showUser]);
+
+  // Ref para el contenedor principal
+  const headerContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // ...existing code...
+    // Compensar el ancho del scrollbar en el contenedor principal
+    if (headerContainerRef.current) {
+      if (showCart || showUser) {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        const bodyHasHidden = getComputedStyle(document.body).overflow === 'hidden';
+        if (bodyHasHidden && scrollbarWidth > 0) {
+          headerContainerRef.current.style.paddingRight = `${scrollbarWidth}px`;
+        }
+      } else {
+        headerContainerRef.current.style.paddingRight = '';
+      }
+    }
   }, [showCart, showUser]);
 
   return (
     <header className="bg-white shadow-sm border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div ref={headerContainerRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
   <div className="flex items-center justify-between h-16 relative">
           {/* Logo */}
           <div className="flex items-center">
@@ -111,6 +143,11 @@ export default function Header() {
               onClick={() => setShowCart((v) => !v)}
             >
               <ShoppingCart className="h-6 w-6" />
+              {cart.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-purple-600 text-white text-xs font-bold rounded-full px-2 py-0.5 shadow">
+                  {cart.reduce((sum, item) => sum + item.quantity, 0)}
+                </span>
+              )}
             </button>
             {showCart && (
               <div ref={cartPreviewRef} style={{ position: 'absolute', top: '110%', right: 0 }}>
