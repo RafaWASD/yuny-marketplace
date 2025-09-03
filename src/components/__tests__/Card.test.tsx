@@ -11,7 +11,7 @@ describe('Card', () => {
   };
 
   it('renders product info', () => {
-    render(<Card {...defaultProps} />);
+    render(<Card id={0} {...defaultProps} />);
     expect(screen.getByText('Air Fryer')).toBeInTheDocument();
     expect(screen.getByText('Cocina saludable con aire caliente.')).toBeInTheDocument();
     expect(screen.getByText('$3500')).toBeInTheDocument();
@@ -19,7 +19,7 @@ describe('Card', () => {
   });
 
   it('calls onAddToCart when button is clicked', () => {
-    render(<Card {...defaultProps} />);
+    render(<Card id={0} {...defaultProps} />);
     const button = screen.getByRole('button', { name: /agregar/i });
     fireEvent.click(button);
     expect(defaultProps.onAddToCart).toHaveBeenCalled();

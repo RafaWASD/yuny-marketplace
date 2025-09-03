@@ -21,15 +21,20 @@ export default function Cart() {
         {cart.map((item) => (
           <div key={item.id} className="flex items-center justify-between bg-white rounded-lg shadow p-4">
             <div className="flex items-center gap-4">
-              <img src={item.image} alt={item.name} className="w-16 h-16 object-contain rounded" />
+              <img src={item.image} alt={item.name} className="w-16 h-16 object-contain rounded bg-gray-100" />
               <div>
                 <div className="font-semibold text-gray-900">{item.name}</div>
                 <div className="text-gray-500 text-sm">Qtd: {item.quantity}</div>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="font-bold text-lg">R$ {item.price * item.quantity}</div>
-              <Button variant="outline" className="border-red-500 text-red-500 hover:bg-red-50" onClick={() => removeFromCart(item.id)}>
+              <div className="font-bold text-lg text-gray-500">R$ {item.price * item.quantity}</div>
+              <Button
+                variant="outline"
+                className="!border-red-500 !text-red-600 bg-white hover:!bg-red-600 hover:!text-white font-semibold transition-colors duration-150"
+                style={{ borderWidth: 1, backgroundColor: '#fff' }}
+                onClick={() => removeFromCart(item.id)}
+              >
                 Remover
               </Button>
             </div>
