@@ -110,8 +110,7 @@ export default function Header() {
                 <Button
                   className="border-purple-600 text-purple-600 bg-white hover:bg-purple-50 hover:text-purple-700 border px-4 py-2"
                   style={{ borderWidth: 1, backgroundColor: '#fff' }}
-                  onClick={() => setUser(null)}
-                >
+                onClick={() => navigate('/register')}                >
                   Criar Conta
                 </Button>
                 <Button

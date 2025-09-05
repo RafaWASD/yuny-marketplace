@@ -7,11 +7,13 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Button } from '../components/ui/button';
 import { ArrowRight, Zap, Shield, Globe } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products';
 import type { Product } from '../api/products';
 
 export default function Home() {
+  const navigate = useNavigate();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -48,15 +50,16 @@ export default function Home() {
               </p>
             </div>
 
-            {/* <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-yellow-400 text-purple-900 hover:bg-yellow-300 font-semibold">
-                Começar Agora
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button
+                size="lg"
+                className="bg-yellow-400 text-purple-900 hover:bg-yellow-300 font-semibold"
+                onClick={() => navigate('/register')}
+              >
+                Criar conta
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-purple-700">
-                Saiba Mais
-              </Button>
-            </div> */}
+            </div>
 
             {/* Features */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
