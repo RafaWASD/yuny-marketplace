@@ -37,20 +37,14 @@ export default function Header() {
         setShowUser(false);
       }
     }
-    // Compensar el ancho del scrollbar solo si el body tiene overflow: hidden
+    // Solo manejar el click fuera para cerrar el preview
     if (showCart || showUser) {
       document.addEventListener('mousedown', handleClick);
-      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-      const bodyHasHidden = getComputedStyle(document.body).overflow === 'hidden';
-      if (bodyHasHidden && scrollbarWidth > 0) {
-        document.body.style.paddingRight = `${scrollbarWidth}px`;
-      }
     } else {
-      document.body.style.paddingRight = '';
+      document.removeEventListener('mousedown', handleClick);
     }
     return () => {
       document.removeEventListener('mousedown', handleClick);
-      document.body.style.paddingRight = '';
     };
   }, [showCart, showUser]);
 
@@ -76,7 +70,7 @@ export default function Header() {
   return (
     <header className="bg-white shadow-sm border-b">
       <div ref={headerContainerRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div className="flex items-center justify-between h-16 relative">
+  <div className="flex items-center justify-between h-16 relative overflow-visible" style={{ minHeight: '4rem' }}>
           {/* Logo */}
           <div className="flex items-center">
             <div className="text-2xl font-bold text-purple-600">
@@ -138,7 +132,7 @@ export default function Header() {
             )}
             <button
               ref={cartBtnRef}
-              className="p-2 text-gray-600 hover:text-purple-600 relative"
+              className={`p-2 text-gray-600 hover:text-purple-600 relative${showCart ? '' : ''}`}
               aria-label="Ver carrinho"
               onClick={() => setShowCart((v) => !v)}
             >

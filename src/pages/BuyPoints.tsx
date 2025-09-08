@@ -1,20 +1,28 @@
 import { useState } from "react";
+import { useGlobal } from "../context/GlobalContext";
+import { useNavigate } from "react-router-dom";
 
 export default function BuyPoints() {
   const [points, setPoints] = useState(1000);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const { user } = useGlobal();
+  const navigate = useNavigate();
   const handleAddPoints = (v: number) => setPoints((prev) => Math.max(1000, prev + v));
+  const handlePaymentClick = () => {
+    if (!user) {
+      setShowLoginModal(true);
+    } else {
+      // Aquí iría la lógica de pago real
+    }
+  };
   return (
     <div className="min-h-[80vh] bg-gray-50 flex flex-col justify-center py-8">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* Columna izquierda */}
-        <div>
-          <h1 className="text-4xl font-extrabold mb-6 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent">Comprar pontos</h1>
-
-
-
-          {/* Quantos pontos */}
-          <div className="mb-8" style={{ paddingTop: '4%' }}>
-            <div className="font-bold text-gray-600 text-lg mb-2" style={{ marginTop: '4%' }}>Quantos pontos você quer comprar?</div>
+        <div className="flex flex-col justify-start items-start w-full">
+          <h1 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">Comprar pontos</h1>
+          <div className="mb-8 w-full">
+            <label className="font-bold text-gray-700 text-lg mb-2 block text-left" style={{ marginTop: '4%' }}>Quantos pontos você quer comprar?</label>
             <input
               type="number"
               value={points}
@@ -25,13 +33,13 @@ export default function BuyPoints() {
               min={1000}
               step={1000}
             />
-            <div className="text-xs text-gray-500 mb-2">Mínimo 1.000 pontos | Máximo 2.000.000 pontos<br />Você deve comprar os pontos em múltiplos de 1.000</div>
-            <div className="flex flex-wrap gap-3 mt-2">
+            <div className="text-xs text-gray-500 mb-4 text-left">Mínimo 1.000 pontos | Máximo 2.000.000 pontos<br />Você deve comprar os pontos em múltiplos de 1.000</div>
+            <div className="flex flex-wrap gap-4 justify-center w-full mt-2">
               {[1000, 5000, 10000, 50000].map((v) => (
                 <button
                   key={v}
                   type="button"
-                  className="px-5 py-2 rounded-full border border-purple-500 text-purple-600 font-bold bg-white hover:bg-purple-50 transition"
+                  className="px-6 py-2 rounded-full border-2 border-purple-500 text-purple-600 font-bold bg-white hover:bg-purple-50 transition text-base"
                   onClick={() => handleAddPoints(v)}
                 >
                   + {v.toLocaleString('pt-BR')}
@@ -54,18 +62,18 @@ export default function BuyPoints() {
         </div>
 
         {/* Columna derecha */}
-        <div>
-          <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm min-h-[480px] flex flex-col">
-            <h2 className="text-2xl font-extrabold mb-6">Detalhes do pedido</h2>
-            <div className="mb-4">
-              <div className="font-bold mb-1">Cupom de desconto</div>
-              <div className="flex gap-2">
-                <input type="text" placeholder="Insira seu cupom" className="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-purple-400 focus:border-transparent" />
+        <div className="flex flex-col items-stretch w-full">
+          <div className="bg-white border border-gray-200 rounded-2xl p-10 shadow-sm min-h-[480px] flex flex-col justify-start">
+            <h2 className="text-2xl font-extrabold mb-8 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">Detalhes do pedido</h2>
+            <div className="mb-6">
+              <label className="font-bold mb-1 text-gray-700 pb-2 block text-left">Cupom de desconto</label>
+              <div className="flex gap-2 w-full">
+                <input type="text" placeholder="Insira seu cupom" className="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-purple-400 focus:border-transparent text-gray-700 placeholder-gray-400 bg-white" />
                 <button className="bg-gray-100 border border-gray-300 text-gray-500 rounded-lg px-6 font-semibold flex items-center gap-2 cursor-not-allowed" disabled>
                   Usar <span className="ml-1">🏷️</span>
                 </button>
               </div>
-              <div className="text-xs text-gray-400 mt-1">Após inserir, clique em usar para aplicar.</div>
+              <div className="text-xs text-gray-400 mt-1 text-left">Após inserir, clique em usar para aplicar.</div>
             </div>
             <div className="flex-1"></div>
             <div className="flex items-center justify-between mt-8">
@@ -76,7 +84,40 @@ export default function BuyPoints() {
                 <span className="font-bold text-purple-600">R$ 70,00</span>
               </div>
             </div>
-            <button className="w-full mt-6 py-3 rounded-lg bg-gray-100 text-gray-400 font-bold text-lg cursor-not-allowed" disabled>Ir para pagamento</button>
+            <button
+              className="w-full mt-8 py-3 rounded-lg bg-purple-600 text-white font-bold text-lg hover:bg-purple-700 transition"
+              onClick={handlePaymentClick}
+            >
+              Ir para pagamento
+            </button>
+            {showLoginModal && (
+              <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+                <div className="bg-white rounded-2xl shadow-lg p-8 max-w-sm w-full border border-gray-200 text-center">
+                  <h3 className="text-2xl font-bold mb-4 text-purple-700">Faça login ou crie sua conta</h3>
+                  <p className="text-gray-600 mb-6">Para finalizar a compra, você precisa estar logado.</p>
+                  <div className="flex gap-4 justify-center">
+                    <button
+                      className="px-6 py-2 rounded-lg bg-purple-600 text-white font-bold hover:bg-purple-700"
+                      onClick={() => { setShowLoginModal(false); navigate('/login'); }}
+                    >
+                      Login
+                    </button>
+                    <button
+                      className="px-6 py-2 rounded-lg bg-white border border-purple-600 text-purple-600 font-bold hover:bg-purple-50"
+                      onClick={() => { setShowLoginModal(false); navigate('/register'); }}
+                    >
+                      Criar Conta
+                    </button>
+                  </div>
+                  <button
+                    className="mt-6 text-xs text-gray-400 underline"
+                    onClick={() => setShowLoginModal(false)}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
