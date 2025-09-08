@@ -7,11 +7,13 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Button } from '../components/ui/button';
 import { ArrowRight, Zap, Shield, Globe } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products';
 import type { Product } from '../api/products';
 
 export default function Home() {
+  const navigate = useNavigate();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -48,15 +50,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-yellow-400 text-purple-900 hover:bg-yellow-300 font-semibold">
-                Começar Agora
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-purple-700">
-                Saiba Mais
-              </Button>
-            </div> */}
+            {/* ...el resto del contenido izquierdo... */}
 
             {/* Features */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
@@ -85,39 +79,23 @@ export default function Home() {
           </div>
 
           {/* Right Content - Visual */}
-          <div className="relative">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              {/* <div className="space-y-6">
-                <div className="text-center">
-                  <h3 className="text-2xl font-bold mb-4">Simulador de Conversão</h3>
-                </div>
-                <div className="space-y-4">
-                  <div className="bg-white/20 rounded-lg p-4">
-                    <label className="block text-sm font-medium mb-2">Valor em Reais</label>
-                    <input
-                      type="number"
-                      placeholder="R$ 1.000,00"
-                      className="w-full p-3 rounded-lg bg-white/20 border border-white/30 placeholder-white/70 text-white appearance-none"
-                      style={{ WebkitAppearance: 'none', MozAppearance: 'textfield', appearance: 'textfield' }}
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-white/20 rounded-lg p-4 text-center">
-                      <h4 className="font-semibold text-yellow-300">USDY</h4>
-                      <p className="text-2xl font-bold">~$194</p>
-                      <p className="text-xs text-purple-200">Pareado ao USDT</p>
-                    </div>
-                    <div className="bg-white/20 rounded-lg p-4 text-center">
-                      <h4 className="font-semibold text-yellow-300">BYTC</h4>
-                      <p className="text-2xl font-bold">~0.002₿</p>
-                      <p className="text-xs text-purple-200">Pareado ao Bitcoin</p>
-                    </div>
-                  </div>
-                </div>
-                <Button className="w-full bg-yellow-400 text-purple-900 hover:bg-yellow-300 font-semibold">
-                  Converter Agora
-                </Button>
-              </div> */}
+          <div className="relative flex flex-col items-center justify-center h-full">
+            <div className="bg-gradient-to-br from-yellow-200 via-yellow-100 to-white rounded-2xl p-8 border border-yellow-300 shadow-lg flex flex-col items-center gap-6">
+              <div className="flex flex-col items-center">
+                <ArrowRight className="h-12 w-12 text-yellow-400 mb-2 animate-bounce" />
+                <h2 className="text-3xl font-bold text-yellow-500 mb-2 text-center">Bem-vindo à YunY!</h2>
+                <p className="text-lg text-yellow-700 text-center mb-4">Crie sua conta e comece a transformar seus pontos em liberdade financeira.</p>
+              </div>
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-200 text-purple-900 hover:scale-105 shadow-lg font-bold px-8 py-4 rounded-xl text-xl transition-transform duration-200"
+                onClick={() => navigate('/register')}
+              >
+                <span className="flex items-center gap-2">
+                  <ArrowRight className="h-6 w-6 text-purple-900 animate-pulse" />
+                  Criar conta grátis
+                </span>
+              </Button>
             </div>
           </div>
         </div>
