@@ -1,4 +1,4 @@
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { Product } from "../api/products";
 import { fetchProducts } from "../api/products";
@@ -6,8 +6,9 @@ import { useGlobal } from "../context/GlobalContext";
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const location = useLocation();
-  const { addToCart } = useGlobal();
+  useLocation();
+  const { addToCart, user, openLoginModal } = useGlobal();
+  const navigate = useNavigate();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -20,15 +21,15 @@ export default function ProductDetail() {
       .then((products) => {
         const found = products.find((p) => p.id === Number(id));
         if (found) setProduct(found);
-        else setError('Producto no encontrado');
+        else setError('Produto não encontrado');
       })
-      .catch((err) => setError(err.message || 'Error'))
+      .catch((err) => setError(err.message || 'Erro'))
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <div className="p-8">Cargando...</div>;
+  if (loading) return <div className="p-8">Carregando...</div>;
   if (error) return <div className="p-8 text-red-600">{error}</div>;
-  if (!product) return <div className="p-8">Producto no encontrado</div>;
+  if (!product) return <div className="p-8">Produto não encontrado</div>;
 
   function handleAdd() {
     if (!product) return;
@@ -37,13 +38,19 @@ export default function ProductDetail() {
     setTimeout(() => setAdded(false), 1500);
   }
 
+  function handleBuyNow() {
+    if (!product) return;
+    if (!user) {
+      openLoginModal();
+      return;
+    }
+    // logged in: add and go to checkout
+    addToCart({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 });
+    navigate('/checkout');
+  }
+
   return (
     <div className="max-w-4xl mx-auto p-8">
-      {/* DEBUG: muestra ruta y params para diagnosticar 404 */}
-      <div className="mb-4 text-sm text-yellow-200">
-        <div>DEBUG: path = {location.pathname}</div>
-        <div>DEBUG: param id = {String(useParams().id)}</div>
-      </div>
       <div className="grid md:grid-cols-2 gap-8 items-start bg-white rounded-xl p-6 shadow-md">
         <div className="flex items-center justify-center">
           <img
@@ -59,13 +66,13 @@ export default function ProductDetail() {
           <p className="text-purple-600 mb-6 leading-relaxed">{product.description}</p>
 
           <div className="flex gap-3">
-            <button className="px-5 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition">
-              Comprar ahora
+            <button onClick={handleBuyNow} className="px-5 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition">
+              Comprar agora
             </button>
             <button onClick={handleAdd} className="px-5 py-3 bg-yellow-400 text-purple-900 font-semibold rounded-lg shadow hover:brightness-95 transition">
-              Agregar al carrito
+              Adicionar ao carrinho
             </button>
-            {added && <span className="text-sm text-green-600 ml-2 self-center">Añadido</span>}
+            {added && <span className="text-sm text-green-600 ml-2 self-center">Adicionado</span>}
           </div>
         </div>
       </div>

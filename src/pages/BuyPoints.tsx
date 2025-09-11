@@ -1,16 +1,14 @@
 import { useState } from "react";
 import { useGlobal } from "../context/GlobalContext";
-import { useNavigate } from "react-router-dom";
 
 export default function BuyPoints() {
   const [points, setPoints] = useState(1000);
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const { user } = useGlobal();
-  const navigate = useNavigate();
+  const { user, openLoginModal } = useGlobal();
+  // navigation handled via modal buttons in LoginModal
   const handleAddPoints = (v: number) => setPoints((prev) => Math.max(1000, prev + v));
   const handlePaymentClick = () => {
     if (!user) {
-      setShowLoginModal(true);
+      openLoginModal();
     } else {
       // Aquí iría la lógica de pago real
     }
@@ -90,34 +88,7 @@ export default function BuyPoints() {
             >
               Ir para pagamento
             </button>
-            {showLoginModal && (
-              <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-                <div className="bg-white rounded-2xl shadow-lg p-8 max-w-sm w-full border border-gray-200 text-center">
-                  <h3 className="text-2xl font-bold mb-4 text-purple-700">Faça login ou crie sua conta</h3>
-                  <p className="text-gray-600 mb-6">Para finalizar a compra, você precisa estar logado.</p>
-                  <div className="flex gap-4 justify-center">
-                    <button
-                      className="px-6 py-2 rounded-lg bg-purple-600 text-white font-bold hover:bg-purple-700"
-                      onClick={() => { setShowLoginModal(false); navigate('/login'); }}
-                    >
-                      Login
-                    </button>
-                    <button
-                      className="px-6 py-2 rounded-lg bg-white border border-purple-600 text-purple-600 font-bold hover:bg-purple-50"
-                      onClick={() => { setShowLoginModal(false); navigate('/register'); }}
-                    >
-                      Criar Conta
-                    </button>
-                  </div>
-                  <button
-                    className="mt-6 text-xs text-gray-400 underline"
-                    onClick={() => setShowLoginModal(false)}
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </div>
-            )}
+            {/* Login modal is rendered globally from RootLayout via GlobalContext */}
           </div>
         </div>
       </div>

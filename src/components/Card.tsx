@@ -15,7 +15,7 @@ export default function Card({ id, image, name, description, price }: ProductCar
   const to = `/products/${id}`;
   return (
     <div className="card">
-  <Link to={to} className="block" aria-label={`Ver ${name}`} onClick={() => console.log('Card click navigate to', to)}>
+  <Link to={to} className="block" aria-label={`Ver ${name}`}>
         <img src={image} alt={name} className="card-image" />
         <div className="card-content">
           <h2 className="card-title">{name}</h2>

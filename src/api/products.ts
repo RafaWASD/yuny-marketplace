@@ -11,7 +11,7 @@ export function fetchProducts(): Promise<Product[]> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       // Simula éxito o error aleatorio
-      if (Math.random() < 0.85) {
+      if (Math.random() < 0.95) {
         resolve([
           {
             id: 1,

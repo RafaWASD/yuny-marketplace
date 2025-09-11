@@ -24,6 +24,10 @@ interface GlobalContextType {
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: number) => void;
   clearCart: () => void;
+  // Global modal control for login
+  showLoginModal: boolean;
+  openLoginModal: () => void;
+  closeLoginModal: () => void;
 }
 
 const GlobalContext = createContext<GlobalContextType | undefined>(undefined);
@@ -37,6 +41,7 @@ export function useGlobal() {
 export function GlobalProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
   function addToCart(item: CartItem) {
     setCart((prev) => {
@@ -56,8 +61,26 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
     setCart([]);
   }
 
+  function openLoginModal() {
+    setShowLoginModal(true);
+  }
+
+  function closeLoginModal() {
+    setShowLoginModal(false);
+  }
+
   return (
-    <GlobalContext.Provider value={{ user, setUser, cart, addToCart, removeFromCart, clearCart }}>
+    <GlobalContext.Provider value={{
+      user,
+      setUser,
+      cart,
+      addToCart,
+      removeFromCart,
+      clearCart,
+      showLoginModal,
+      openLoginModal,
+      closeLoginModal,
+    }}>
       {children}
     </GlobalContext.Provider>
   );
