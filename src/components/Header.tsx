@@ -11,7 +11,7 @@ export default function Header() {
   const [showCart, setShowCart] = useState(false);
   const cartBtnRef = useRef<HTMLButtonElement>(null);
   const cartPreviewRef = useRef<HTMLDivElement>(null);
-  const { user, setUser, cart } = useGlobal();
+  const { user, cart } = useGlobal();
   const [showUser, setShowUser] = useState(false);
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const userPreviewRef = useRef<HTMLDivElement>(null);

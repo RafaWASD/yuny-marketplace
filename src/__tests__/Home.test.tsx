@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import Home from '../pages/Home';
 import * as productsApi from '../api/products';
-import React from 'react';
+// react import not required due to automatic JSX transform
 
 jest.mock('../api/products');
 

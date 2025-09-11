@@ -4,7 +4,8 @@ import { lazy, Suspense } from "react";
 import RootLayout from "./layout/RootLayout";
 
 const Home = lazy(() => import("./pages/Home"));
-const Products = lazy(() => import("./pages/ProductDetail"));
+const Products = lazy(() => import("./pages/Products"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const BuyPoints = lazy(() => import("./pages/BuyPoints"));
 const Redeem = lazy(() => import("./pages/Redeem"));
 const Checkout = lazy(() => import("./pages/Checkout"));
@@ -30,6 +31,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
             <Home />
+          </Suspense>
+        ),
+      },
+      {
+        path: "products/:id",
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <ProductDetail />
           </Suspense>
         ),
       },
@@ -86,6 +95,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
             <Checkout />
+          </Suspense>
+        ),
+      },
+      {
+        path: '*',
+        element: (
+          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+            <NotFound />
           </Suspense>
         ),
       },

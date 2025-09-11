@@ -11,9 +11,11 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products';
 import type { Product } from '../api/products';
+import { useGlobal } from '../context/GlobalContext';
 
 export default function Home() {
   const navigate = useNavigate();
+  const { user } = useGlobal();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +38,7 @@ export default function Home() {
     <>
       {/* Hero principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className={`grid ${!user ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} gap-12 items-center`}>
           {/* Left Content */}
           <div className="space-y-8">
             <div className="space-y-4">
@@ -78,26 +80,28 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Content - Visual */}
-          <div className="relative flex flex-col items-center justify-center h-full">
-            <div className="bg-gradient-to-br from-yellow-200 via-yellow-100 to-white rounded-2xl p-8 border border-yellow-300 shadow-lg flex flex-col items-center gap-6">
-              <div className="flex flex-col items-center">
-                <ArrowRight className="h-12 w-12 text-yellow-400 mb-2 animate-bounce" />
-                <h2 className="text-3xl font-bold text-yellow-500 mb-2 text-center">Bem-vindo à YunY!</h2>
-                <p className="text-lg text-yellow-700 text-center mb-4">Crie sua conta e comece a transformar seus pontos em liberdade financeira.</p>
+          {/* Right Content - Visual - Solo mostrar si no hay sesión iniciada */}
+          {!user && (
+            <div className="relative flex flex-col items-center justify-center h-full">
+              <div className="bg-gradient-to-br from-yellow-200 via-yellow-100 to-white rounded-2xl p-8 border border-yellow-300 shadow-lg flex flex-col items-center gap-6">
+                <div className="flex flex-col items-center">
+                  <ArrowRight className="h-12 w-12 text-yellow-400 mb-2 animate-bounce" />
+                  <h2 className="text-3xl font-bold text-yellow-500 mb-2 text-center">Bem-vindo à YunY!</h2>
+                  <p className="text-lg text-yellow-700 text-center mb-4">Crie sua conta e comece a transformar seus pontos em liberdade financeira.</p>
+                </div>
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-200 text-purple-900 hover:scale-105 shadow-lg font-bold px-8 py-4 rounded-xl text-xl transition-transform duration-200"
+                  onClick={() => navigate('/register')}
+                >
+                  <span className="flex items-center gap-2">
+                    <ArrowRight className="h-6 w-6 text-purple-900 animate-pulse" />
+                    Criar conta grátis
+                  </span>
+                </Button>
               </div>
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-200 text-purple-900 hover:scale-105 shadow-lg font-bold px-8 py-4 rounded-xl text-xl transition-transform duration-200"
-                onClick={() => navigate('/register')}
-              >
-                <span className="flex items-center gap-2">
-                  <ArrowRight className="h-6 w-6 text-purple-900 animate-pulse" />
-                  Criar conta grátis
-                </span>
-              </Button>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
