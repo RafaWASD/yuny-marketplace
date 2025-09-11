@@ -10,7 +10,7 @@ const MOCK_USERS = [
 ];
 
 export default function Login() {
-  const { setUser } = useGlobal();
+  const { setUser, loginReturnTo, clearLoginReturnTo } = useGlobal();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -30,7 +30,9 @@ export default function Login() {
         email: found.username === "joao" ? "joao@yuny.com" : "maria@yuny.com",
         points: found.username === "joao" ? 12345 : 67890,
       });
-      navigate("/");
+      const dest = loginReturnTo || "/";
+      navigate(dest);
+      clearLoginReturnTo();
     } else {
       setError("Usuário ou senha inválidos");
     }

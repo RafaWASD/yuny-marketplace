@@ -26,8 +26,17 @@ interface GlobalContextType {
   clearCart: () => void;
   // Global modal control for login
   showLoginModal: boolean;
-  openLoginModal: () => void;
+  openLoginModal: (returnTo?: string) => void;
   closeLoginModal: () => void;
+  // If set, after successful login the app should redirect to this path
+  loginReturnTo: string | null;
+  clearLoginReturnTo: () => void;
+  // Preserve BuyPoints input across login
+  preservedBuyPoints: number | null;
+  setPreservedBuyPoints: (n: number | null) => void;
+  clearPreservedBuyPoints: () => void;
+  // Helper to logout and clear user-related state
+  logout: () => void;
 }
 
 const GlobalContext = createContext<GlobalContextType | undefined>(undefined);
@@ -42,6 +51,8 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [loginReturnTo, setLoginReturnTo] = useState<string | null>(null);
+  const [preservedBuyPoints, setPreservedBuyPointsState] = useState<number | null>(null);
 
   function addToCart(item: CartItem) {
     setCart((prev) => {
@@ -61,12 +72,31 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
     setCart([]);
   }
 
-  function openLoginModal() {
+  function openLoginModal(returnTo?: string) {
+    if (returnTo) setLoginReturnTo(returnTo);
     setShowLoginModal(true);
   }
 
   function closeLoginModal() {
     setShowLoginModal(false);
+  }
+
+  function clearLoginReturnTo() {
+    setLoginReturnTo(null);
+  }
+
+  function setPreservedBuyPoints(n: number | null) {
+    setPreservedBuyPointsState(n);
+  }
+
+  function clearPreservedBuyPoints() {
+    setPreservedBuyPointsState(null);
+  }
+
+  function logout() {
+    setUser(null);
+    clearCart();
+    clearPreservedBuyPoints();
   }
 
   return (
@@ -77,9 +107,15 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
       addToCart,
       removeFromCart,
       clearCart,
-      showLoginModal,
-      openLoginModal,
-      closeLoginModal,
+  showLoginModal,
+  openLoginModal,
+  closeLoginModal,
+  loginReturnTo,
+  clearLoginReturnTo,
+  preservedBuyPoints: preservedBuyPoints,
+  setPreservedBuyPoints,
+  clearPreservedBuyPoints,
+  logout,
     }}>
       {children}
     </GlobalContext.Provider>

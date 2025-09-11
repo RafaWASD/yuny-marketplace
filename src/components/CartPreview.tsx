@@ -25,7 +25,7 @@ export default function CartPreview({ onClose }: { onClose: () => void }) {
                   <div className="text-xs text-gray-500">Qtd: {item.quantity}</div>
                 </div>
               </div>
-              <div className="font-semibold text-sm text-gray-500">R$ {item.price * item.quantity}</div>
+              <div className="font-semibold text-sm text-gray-500">{(item.price * item.quantity).toLocaleString('en-US')} pontos</div>
             </div>
           ))
         )}
@@ -33,7 +33,7 @@ export default function CartPreview({ onClose }: { onClose: () => void }) {
       <div className="p-4 border-t flex flex-col gap-2 bg-gray-50">
         <div className="flex justify-between font-bold text-base text-gray-500">
           <span>Total:</span>
-          <span>R$ {total}</span>
+          <span>{total.toLocaleString('en-US')} pontos</span>
         </div>
         <Link to="/cart">
           <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">Ver carrinho</Button>

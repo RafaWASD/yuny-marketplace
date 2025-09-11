@@ -28,7 +28,7 @@ export default function Cart() {
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="font-bold text-lg text-gray-500">R$ {item.price * item.quantity}</div>
+              <div className="font-bold text-lg text-gray-500">{(item.price * item.quantity).toLocaleString('en-US')} pontos</div>
               <Button
                 variant="outline"
                 className="!border-red-500 !text-red-600 bg-white hover:!bg-red-600 hover:!text-white font-semibold transition-colors duration-150"
@@ -42,7 +42,7 @@ export default function Cart() {
         ))}
       </div>
       <div className="flex justify-between items-center mt-10 border-t pt-6">
-        <div className="text-xl font-bold">Total: R$ {total}</div>
+  <div className="text-xl font-bold">Total: {total.toLocaleString('en-US')} pontos</div>
         <Button className="bg-purple-600 text-white hover:bg-purple-700" onClick={clearCart}>
           Limpar Carrinho
         </Button>

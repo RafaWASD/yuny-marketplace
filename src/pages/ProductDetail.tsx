@@ -41,7 +41,8 @@ export default function ProductDetail() {
   function handleBuyNow() {
     if (!product) return;
     if (!user) {
-      openLoginModal();
+      const loc = window.location.pathname;
+      openLoginModal(loc);
       return;
     }
     // logged in: add and go to checkout
@@ -62,8 +63,8 @@ export default function ProductDetail() {
         </div>
         <div>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-4 text-purple-700">{product.name}</h1>
-          <p className="text-2xl text-yellow-400 font-extrabold mb-4">R$ {product.price}</p>
-          <p className="text-purple-600 mb-6 leading-relaxed">{product.description}</p>
+          <p className="text-2xl text-yellow-400 font-extrabold mb-4">{product.price.toLocaleString('en-US')} pontos</p>
+          <p className="text-purple-600 mb-6 leading-relaxed" style={{ whiteSpace: 'pre-line' }}>{product.description}</p>
 
           <div className="flex gap-3">
             <button onClick={handleBuyNow} className="px-5 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition">

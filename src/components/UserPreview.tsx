@@ -2,7 +2,7 @@ import { useGlobal } from '../context/GlobalContext';
 import { Button } from './ui/button';
 
 export default function UserPreview({ onClose }: { onClose: () => void }) {
-  const { user, setUser } = useGlobal();
+  const { user, logout } = useGlobal();
   if (!user) return null;
   return (
     <div className="absolute right-0 mt-2 w-72 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
@@ -19,7 +19,7 @@ export default function UserPreview({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       <div className="p-4 border-t">
-        <Button className="w-full bg-red-500 text-white hover:bg-red-600" onClick={() => { setUser(null); onClose(); }}>
+        <Button className="w-full bg-red-500 text-white hover:bg-red-600" onClick={() => { logout(); onClose(); }}>
           Cerrar sessão
         </Button>
       </div>

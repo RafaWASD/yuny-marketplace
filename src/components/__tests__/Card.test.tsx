@@ -14,7 +14,7 @@ describe('Card', () => {
     render(<Card id={0} {...defaultProps} />);
     expect(screen.getByText('Air Fryer')).toBeInTheDocument();
     expect(screen.getByText('Cocina saludable con aire caliente.')).toBeInTheDocument();
-    expect(screen.getByText('$3500')).toBeInTheDocument();
+  expect(screen.getByText('3500 pontos')).toBeInTheDocument();
     expect(screen.getByRole('img')).toHaveAttribute('src', '/images/airfryer.jpg');
   });
 

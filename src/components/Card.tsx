@@ -19,11 +19,11 @@ export default function Card({ id, image, name, description, price }: ProductCar
         <img src={image} alt={name} className="card-image" />
         <div className="card-content">
           <h2 className="card-title">{name}</h2>
-          <p className="card-description">{description}</p>
+          <p className="card-description" style={{ whiteSpace: 'pre-line' }}>{description}</p>
         </div>
       </Link>
       <div className="card-footer">
-        <span className="card-price">${price}</span>
+  <span className="card-price">{price.toLocaleString('en-US')} pontos</span>
         <button
           className="card-button"
           onClick={(e) => {

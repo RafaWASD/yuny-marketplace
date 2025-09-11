@@ -3,20 +3,29 @@ import { useGlobal } from "../context/GlobalContext";
 
 export default function BuyPoints() {
   const MIN_POINTS = 10;
-  const MAX_POINTS = 20000;
+  const MAX_POINTS = 5000;
   const clamp = (n: number) => Math.min(MAX_POINTS, Math.max(MIN_POINTS, n));
 
   const [points, setPoints] = useState<number>(MIN_POINTS);
   const { user, openLoginModal } = useGlobal();
+  const { preservedBuyPoints, setPreservedBuyPoints, clearPreservedBuyPoints } = useGlobal();
   // navigation handled via modal buttons in LoginModal
   const handleAddPoints = (v: number) => setPoints((prev) => clamp(prev + v));
   const handlePaymentClick = () => {
     if (!user) {
-      openLoginModal();
+  const loc = window.location.pathname;
+      setPreservedBuyPoints(points);
+      openLoginModal(loc);
     } else {
       // Aquí iría la lógica de pago real
     }
   };
+
+  // restore preserved points after returning from login
+  if (preservedBuyPoints !== null && preservedBuyPoints !== points) {
+    setPoints(clamp(preservedBuyPoints));
+    clearPreservedBuyPoints();
+  }
   return (
     <div className="min-h-[80vh] bg-gray-50 flex flex-col justify-center py-8">
   <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
@@ -39,7 +48,7 @@ export default function BuyPoints() {
               min={MIN_POINTS}
               step={1}
             />
-            <div className="text-xs text-gray-500 mb-4 text-left">Mínimo 10 pontos | Máximo 20.000 pontos<br />Você deve comprar os pontos em múltiplos de 1</div>
+            <div className="text-xs text-gray-500 mb-4 text-left" style={{ paddingBottom: '7%' }}>Mínimo 10 pontos | Máximo 5.000 pontos</div>
             <div className="flex flex-wrap gap-4 justify-center w-full mt-2">
               {[1, 5, 10, 50].map((v) => (
                 <button
@@ -85,7 +94,7 @@ export default function BuyPoints() {
             <div className="flex items-center justify-between mt-8">
               <div className="text-sm text-gray-500 flex flex-col items-start gap-1">
                 <div className="flex items-center gap-2">
-                  <span>Preço:</span>
+                  <span>Vai comprar:</span>
                   <span className="font-bold text-gray-700">{points} pontos</span>
                 </div>
                 <div className="flex items-center gap-2">
