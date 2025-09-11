@@ -2,10 +2,14 @@ import { useState } from "react";
 import { useGlobal } from "../context/GlobalContext";
 
 export default function BuyPoints() {
-  const [points, setPoints] = useState(1000);
+  const MIN_POINTS = 10;
+  const MAX_POINTS = 20000;
+  const clamp = (n: number) => Math.min(MAX_POINTS, Math.max(MIN_POINTS, n));
+
+  const [points, setPoints] = useState<number>(MIN_POINTS);
   const { user, openLoginModal } = useGlobal();
   // navigation handled via modal buttons in LoginModal
-  const handleAddPoints = (v: number) => setPoints((prev) => Math.max(1000, prev + v));
+  const handleAddPoints = (v: number) => setPoints((prev) => clamp(prev + v));
   const handlePaymentClick = () => {
     if (!user) {
       openLoginModal();
@@ -24,16 +28,20 @@ export default function BuyPoints() {
             <input
               type="number"
               value={points}
-              onChange={e => setPoints(Math.max(1000, Number(e.target.value)))}
+              onChange={e => {
+                const val = Number(e.target.value);
+                if (Number.isNaN(val)) return setPoints(MIN_POINTS);
+                setPoints(clamp(val));
+              }}
               placeholder="Insira a quantidade de pontos"
               className="w-full border border-gray-200 rounded-lg px-4 py-3 text-lg focus:ring-2 focus:ring-purple-400 focus:border-transparent mb-2 bg-white appearance-none placeholder-gray-400 text-gray-700"
               style={{ WebkitAppearance: 'none', MozAppearance: 'textfield' }}
-              min={1000}
-              step={1000}
+              min={MIN_POINTS}
+              step={1}
             />
-            <div className="text-xs text-gray-500 mb-4 text-left">Mínimo 1.000 pontos | Máximo 2.000.000 pontos<br />Você deve comprar os pontos em múltiplos de 1.000</div>
+            <div className="text-xs text-gray-500 mb-4 text-left">Mínimo 10 pontos | Máximo 20.000 pontos<br />Você deve comprar os pontos em múltiplos de 1</div>
             <div className="flex flex-wrap gap-4 justify-center w-full mt-2">
-              {[1000, 5000, 10000, 50000].map((v) => (
+              {[1, 5, 10, 50].map((v) => (
                 <button
                   key={v}
                   type="button"
@@ -75,11 +83,16 @@ export default function BuyPoints() {
             </div>
             <div className="flex-1"></div>
             <div className="flex items-center justify-between mt-8">
-              <div className="text-sm text-gray-500 flex items-center gap-2">
-                <span>Preço:</span>
-                <span className="font-bold text-gray-700">1.000 pontos</span>
-                <span className="text-gray-400">por</span>
-                <span className="font-bold text-purple-600">R$ 70,00</span>
+              <div className="text-sm text-gray-500 flex flex-col items-start gap-1">
+                <div className="flex items-center gap-2">
+                  <span>Preço:</span>
+                  <span className="font-bold text-gray-700">{points} pontos</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-gray-400">Total:</span>
+                  <span className="font-bold text-purple-600">${points.toLocaleString('en-US')}</span>
+                </div>
+                <div className="text-xs text-gray-400">1 ponto = $1 USD</div>
               </div>
             </div>
             <button
