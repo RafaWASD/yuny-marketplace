@@ -28,6 +28,8 @@ interface GlobalContextType {
   showLoginModal: boolean;
   openLoginModal: (returnTo?: string) => void;
   closeLoginModal: () => void;
+  // Set the return path without opening the modal (used when header navigates to /login)
+  setLoginReturnTo: (returnTo?: string | null) => void;
   // If set, after successful login the app should redirect to this path
   loginReturnTo: string | null;
   clearLoginReturnTo: () => void;
@@ -51,7 +53,7 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const [loginReturnTo, setLoginReturnTo] = useState<string | null>(null);
+  const [loginReturnTo, setLoginReturnToState] = useState<string | null>(null);
   const [preservedBuyPoints, setPreservedBuyPointsState] = useState<number | null>(null);
 
   function addToCart(item: CartItem) {
@@ -73,8 +75,12 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
   }
 
   function openLoginModal(returnTo?: string) {
-    if (returnTo) setLoginReturnTo(returnTo);
+    if (returnTo) setLoginReturnToState(returnTo);
     setShowLoginModal(true);
+  }
+
+  function setLoginReturnTo(returnTo?: string | null) {
+    setLoginReturnToState(returnTo || null);
   }
 
   function closeLoginModal() {
@@ -82,7 +88,7 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
   }
 
   function clearLoginReturnTo() {
-    setLoginReturnTo(null);
+    setLoginReturnToState(null);
   }
 
   function setPreservedBuyPoints(n: number | null) {
@@ -110,6 +116,7 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
   showLoginModal,
   openLoginModal,
   closeLoginModal,
+  setLoginReturnTo,
   loginReturnTo,
   clearLoginReturnTo,
   preservedBuyPoints: preservedBuyPoints,

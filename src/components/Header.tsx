@@ -11,7 +11,7 @@ export default function Header() {
   const [showCart, setShowCart] = useState(false);
   const cartBtnRef = useRef<HTMLButtonElement>(null);
   const cartPreviewRef = useRef<HTMLDivElement>(null);
-  const { user, cart } = useGlobal();
+  const { user, cart, setLoginReturnTo, setPreservedBuyPoints } = useGlobal();
   const [showUser, setShowUser] = useState(false);
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const userPreviewRef = useRef<HTMLDivElement>(null);
@@ -110,7 +110,20 @@ export default function Header() {
                 <Button
                   className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2"
                   style={{ backgroundColor: '#9333ea', color: 'white' }}
-                  onClick={() => navigate('/login')}
+                  onClick={() => {
+                    // remember where we came from so login page can return
+                    setLoginReturnTo(window.location.pathname);
+                    try {
+                      if (window.location.pathname === '/buy-points') {
+                        const input = document.querySelector('input[type="number"]') as HTMLInputElement | null;
+                        const val = input ? Number(input.value) : null;
+                        if (val && !Number.isNaN(val)) setPreservedBuyPoints(val);
+                      }
+                    } catch (e) {
+                      // ignore DOM read failures
+                    }
+                    navigate('/login');
+                  }}
                 >
                   Fazer Login
                 </Button>
