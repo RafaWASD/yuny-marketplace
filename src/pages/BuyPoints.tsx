@@ -17,7 +17,7 @@ export default function BuyPoints() {
       setPreservedBuyPoints(points);
       openLoginModal(loc);
     } else {
-      // Aquí iría la lógica de pago real
+      // Real payment logic would go here
     }
   };
 
@@ -29,7 +29,7 @@ export default function BuyPoints() {
   return (
     <div className="min-h-[80vh] bg-gray-50 flex flex-col justify-center py-8">
   <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-        {/* Columna izquierda */}
+  {/* Left column */}
         <div className="flex flex-col justify-start items-start w-full">
           <h1 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">Comprar pontos</h1>
           <div className="mb-8 w-full">
@@ -76,7 +76,7 @@ export default function BuyPoints() {
           */}
         </div>
 
-        {/* Columna derecha */}
+  {/* Right column */}
         <div className="flex flex-col items-stretch w-full">
           <div className="bg-white border border-gray-200 rounded-2xl p-10 shadow-sm min-h-[480px] flex flex-col justify-start">
             <h2 className="text-2xl font-extrabold mb-8 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">Detalhes do pedido</h2>

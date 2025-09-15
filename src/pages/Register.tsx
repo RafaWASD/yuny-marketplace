@@ -3,7 +3,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/button";
 
-// Usuarios simulados
+// Simulated users
 const MOCK_USERS = ["joao", "maria"];
 
 export default function Register() {
@@ -26,7 +26,7 @@ export default function Register() {
       setError("As senhas não coincidem");
       return;
     }
-    // Simulación de validación en el backend
+  // Simulated backend validation
     if (MOCK_USERS.includes(username.toLowerCase()) || password.length < 6) {
       setError("Usuário ou senha inválidos");
       return;

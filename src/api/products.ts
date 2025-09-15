@@ -1,4 +1,4 @@
-// Simulación de una API para obtener productos
+// Simulated API for fetching products
 export type Product = {
   id: number;
   image: string;
@@ -10,7 +10,7 @@ export type Product = {
 export function fetchProducts(): Promise<Product[]> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      // Simula éxito o error aleatorio
+  // Simulates random success or failure
       if (Math.random() < 0.95) {
         resolve([
           {

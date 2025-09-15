@@ -16,8 +16,8 @@ export default function Header() {
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const userPreviewRef = useRef<HTMLDivElement>(null);
 
-  // Cierra el preview si se hace click fuera
-  // Cierra el preview si se hace click fuera (carrito o usuario)
+  // Close the preview when clicking outside
+  // Close the preview when clicking outside (cart or user)
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (
@@ -37,7 +37,7 @@ export default function Header() {
         setShowUser(false);
       }
     }
-    // Solo manejar el click fuera para cerrar el preview
+  // Only handle outside clicks to close the preview
     if (showCart || showUser) {
       document.addEventListener('mousedown', handleClick);
     } else {
@@ -53,7 +53,7 @@ export default function Header() {
 
   useEffect(() => {
     // ...existing code...
-    // Compensar el ancho del scrollbar en el contenedor principal
+  // Compensate the scrollbar width on the main container
     if (headerContainerRef.current) {
       if (showCart || showUser) {
         const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;

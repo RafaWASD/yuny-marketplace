@@ -36,7 +36,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero principal */}
+  {/* Main hero */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className={`grid ${!user ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} gap-12 items-center`}>
           {/* Left Content */}
@@ -52,7 +52,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* ...el resto del contenido izquierdo... */}
+            {/* ...the rest of the left content... */}
 
             {/* Features */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
@@ -80,7 +80,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Content - Visual - Solo mostrar si no hay sesión iniciada */}
+          {/* Right Content - Visual - Only show if no session is active */}
           {!user && (
             <div className="relative flex flex-col items-center justify-center h-full">
               <div className="bg-gradient-to-br from-yellow-200 via-yellow-100 to-white rounded-2xl p-8 border border-yellow-300 shadow-lg flex flex-col items-center gap-6">
@@ -105,7 +105,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Listado de productos */}
+  {/* Product listing */}
       <section className="py-8">
         <h2 className="text-4xl font-bold mb-2 text-yellow-300" style={{ marginLeft: '10%', paddingBottom: '2%', paddingTop: '2%' }}>Oportunidades do dia
 </h2>
