@@ -1,6 +1,8 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Suspense, lazy } from 'react';
+
+const LazyHamburger = lazy(() => import('./HamburgerFilter'));
 import { Button } from "./ui/button";
-import { Search, ShoppingCart, User } from 'lucide-react';
+import { ShoppingCart, User } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useGlobal } from '../context/GlobalContext';
 import CartPreview from './CartPreview';
@@ -52,41 +54,43 @@ export default function Header() {
   const headerContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // ...existing code...
-  // Compensate the scrollbar width on the main container
-    if (headerContainerRef.current) {
-      if (showCart || showUser) {
-        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-        const bodyHasHidden = getComputedStyle(document.body).overflow === 'hidden';
-        if (bodyHasHidden && scrollbarWidth > 0) {
-          headerContainerRef.current.style.paddingRight = `${scrollbarWidth}px`;
-        }
-      } else {
-        headerContainerRef.current.style.paddingRight = '';
-      }
+    if (showCart || showUser) {
+      document.body.style.touchAction = 'none'; // Just prevent scrolling on mobile
+    } else {
+      document.body.style.touchAction = '';
     }
+    return () => {
+      document.body.style.touchAction = '';
+    };
   }, [showCart, showUser]);
 
   return (
     <header className="bg-white shadow-sm border-b">
       <div ref={headerContainerRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div className="flex items-center justify-between h-16 relative overflow-visible" style={{ minHeight: '4rem' }}>
-          {/* Logo */}
+  <div className="flex items-center justify-between h-16 relative" style={{ minHeight: '4rem' }}>
+          {/* Logo and hamburger filter */}
           <div className="flex items-center">
-            <div className="text-2xl font-bold text-purple-600">
-              YunY
+            {/* Hamburger filter for selecting category */}
+            <div className="mr-2">
+              <Suspense fallback={null}>
+                <LazyHamburger />
+              </Suspense>
             </div>
-          </div>
-
-          {/* Search Bar */}
-          <div className="flex-1 max-w-lg mx-8">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Busque por produtos e serviços YunY"
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black placeholder-gray-400"
-              />
-              <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+            <div className="flex items-center">
+              <div className="w-8 h-8 rounded-lg bg-yuny-gradient flex items-center justify-center mr-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap w-5 h-5 text-white"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg>
+              </div>
+              <div
+                className="text-2xl font-bold"
+                style={{
+                  background: "linear-gradient(to right, hsl(262, 100%, 60%), hsl(220, 100%, 60%))",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text"
+                }}
+              >
+                YunY
+              </div>
             </div>
           </div>
 
@@ -102,13 +106,13 @@ export default function Header() {
             {!user && (
               <>
                 <Button
-                  className="border-purple-600 text-purple-600 bg-white hover:bg-purple-50 hover:text-purple-700 border px-4 py-2"
+                  className="border-[#7C3AED] text-[#7C3AED] bg-white hover:bg-opacity-5 hover:text-[#6D28D9] border px-4 py-2"
                   style={{ borderWidth: 1, backgroundColor: '#fff' }}
                 onClick={() => navigate('/register')}                >
                   Criar Conta
                 </Button>
                 <Button
-                  className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2"
+                  className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-4 py-2"
                   style={{ backgroundColor: '#9333ea', color: 'white' }}
                   onClick={() => {
                     // remember where we came from so login page can return
@@ -131,7 +135,7 @@ export default function Header() {
             )}
             <button
               ref={userBtnRef}
-              className="p-2 text-gray-600 hover:text-purple-600 relative"
+              className="p-2 text-gray-600 hover:text-[#7C3AED] relative"
               aria-label="Usuário"
               onClick={() => setShowUser((v) => !v)}
             >
@@ -144,13 +148,13 @@ export default function Header() {
             )}
             <button
               ref={cartBtnRef}
-              className={`p-2 text-gray-600 hover:text-purple-600 relative${showCart ? '' : ''}`}
+              className={`p-2 text-gray-600 hover:text-[#7C3AED] relative${showCart ? '' : ''}`}
               aria-label="Ver carrinho"
               onClick={() => setShowCart((v) => !v)}
             >
               <ShoppingCart className="h-6 w-6" />
               {cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-purple-600 text-white text-xs font-bold rounded-full px-2 py-0.5 shadow">
+                <span className="absolute -top-1 -right-1 bg-[#7C3AED] text-white text-xs font-bold rounded-full px-2 py-0.5 shadow">
                   {cart.reduce((sum, item) => sum + item.quantity, 0)}
                 </span>
               )}
@@ -174,10 +178,22 @@ export default function Header() {
             >
               Inicio
             </NavLink>
-            {/* <a href="#pontos" className="text-gray-700 hover:text-purple-600 font-medium">Tipos de Pontos</a> */}
-            {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Juntar Pontos</a> */}
-            {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Marketplace</a> */}
-            {/* <a href="#" className="text-gray-700 hover:text-purple-600 font-medium">Conversões</a> */}
+            <NavLink
+              to="/products"
+              className={({ isActive }) =>
+                `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
+              }
+            >
+              Produtos
+            </NavLink>
+            <NavLink
+              to="/dashboard"
+              className={({ isActive }) =>
+                `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
+              }
+            >
+              Dashboard
+            </NavLink>
             <NavLink
               to="/buy-points"
               className={({ isActive }) =>

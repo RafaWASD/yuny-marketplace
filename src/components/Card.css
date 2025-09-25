@@ -126,3 +126,19 @@
 .card-button:hover {
 	background: #ff9800;
 }
+
+/* Tag badges */
+.card-tags {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-top: 8px;
+}
+.card-tag {
+	background: #fff7ed;
+	color: #1a2947;
+	border: 1px solid #ffd8a8;
+	padding: 4px 8px;
+	border-radius: 999px;
+	font-size: 0.85rem;
+}

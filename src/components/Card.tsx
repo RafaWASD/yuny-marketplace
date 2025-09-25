@@ -1,6 +1,7 @@
 import "./Card.css"
 import { useGlobal } from '../context/GlobalContext';
 import { Link } from 'react-router-dom';
+import { getTagLabel } from '../utils/tagMapping';
 
 interface ProductCardProps {
   id: number;
@@ -8,9 +9,10 @@ interface ProductCardProps {
   name: string;
   description: string;
   price: number;
+  tags?: string[];
 }
 
-export default function Card({ id, image, name, description, price }: ProductCardProps) {
+export default function Card({ id, image, name, description, price, tags }: ProductCardProps) {
   const { addToCart } = useGlobal();
   const to = `/products/${id}`;
   return (
@@ -20,6 +22,14 @@ export default function Card({ id, image, name, description, price }: ProductCar
         <div className="card-content">
           <h2 className="card-title">{name}</h2>
           <p className="card-description" style={{ whiteSpace: 'pre-line' }}>{description}</p>
+          {/* tags */}
+          {Array.isArray(tags) && tags.length > 0 && (
+            <div className="card-tags" aria-hidden>
+              {tags.map((t) => (
+                <span key={t} className="card-tag">{getTagLabel(t)}</span>
+              ))}
+            </div>
+          )}
         </div>
       </Link>
       <div className="card-footer">

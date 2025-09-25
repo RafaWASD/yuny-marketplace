@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useGlobal } from "../context/GlobalContext";
 
 export default function BuyPoints() {
-  const MIN_POINTS = 10;
-  const MAX_POINTS = 5000;
-  const clamp = (n: number) => Math.min(MAX_POINTS, Math.max(MIN_POINTS, n));
+  const MIN_POINTS = 5;
+  // No maximum limit requested — clamp enforces only the minimum now
+  const clamp = (n: number) => Math.max(MIN_POINTS, n);
 
   const [points, setPoints] = useState<number>(MIN_POINTS);
   const { user, openLoginModal } = useGlobal();
@@ -48,7 +48,7 @@ export default function BuyPoints() {
               min={MIN_POINTS}
               step={1}
             />
-            <div className="text-xs text-gray-500 mb-4 text-left" style={{ paddingBottom: '7%' }}>Mínimo 10 pontos | Máximo 5.000 pontos</div>
+            <div className="text-xs text-gray-500 mb-4 text-left" style={{ paddingBottom: '7%' }}>Mínimo 5 pontos</div>
             <div className="flex flex-wrap gap-4 justify-center w-full mt-2">
               {[1, 5, 10, 50].map((v) => (
                 <button

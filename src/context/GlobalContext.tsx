@@ -1,4 +1,7 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
+import { safeToastSuccess } from '../utils/toast';
+import * as authService from '../api/auth';
+import { api } from '../api/client';
 import type { ReactNode } from 'react';
 
 // Tipos
@@ -37,6 +40,12 @@ interface GlobalContextType {
   preservedBuyPoints: number | null;
   setPreservedBuyPoints: (n: number | null) => void;
   clearPreservedBuyPoints: () => void;
+  // Product category/tag filters
+  categories: string[];
+  setCategories: (cats: string[]) => void;
+  selectedCategory: string | null;
+  setSelectedCategory: (c: string | null) => void;
+  clearFilters: () => void;
   // Helper to logout and clear user-related state
   logout: () => void;
 }
@@ -50,11 +59,52 @@ export function useGlobal() {
 }
 
 export function GlobalProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  // Initialize user from localStorage to persist session across refresh
+  const [user, setUserState] = useState<User | null>(() => {
+    try {
+      const raw = localStorage.getItem('yuny_user');
+      return raw ? JSON.parse(raw) as User : null;
+    } catch (e) {
+      return null;
+    }
+  });
+  // wrapper to persist user changes
+  function setUser(u: User | null) {
+    try {
+      if (u) localStorage.setItem('yuny_user', JSON.stringify(u));
+      else localStorage.removeItem('yuny_user');
+    } catch (e) {
+      // ignore storage errors
+    }
+    setUserState(u);
+  }
+
+  // If an auth token exists but no user loaded, try to fetch /me from API
+  useEffect(() => {
+    const token = localStorage.getItem('auth_token');
+    if (!token) return;
+    if (user) return; // already loaded
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await api.get('/me');
+        if (!cancelled && res && res.data) {
+          setUser(res.data);
+        }
+      } catch (e) {
+        // ignore failures
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [user]);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [loginReturnTo, setLoginReturnToState] = useState<string | null>(null);
   const [preservedBuyPoints, setPreservedBuyPointsState] = useState<number | null>(null);
+  const [categories, setCategoriesState] = useState<string[]>([]);
+  const [selectedCategory, setSelectedCategoryState] = useState<string | null>(null);
 
   function addToCart(item: CartItem) {
     setCart((prev) => {
@@ -64,6 +114,7 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
       }
       return [...prev, item];
     });
+  void safeToastSuccess('Item adicionado ao carrinho');
   }
 
   function removeFromCart(id: number) {
@@ -99,10 +150,39 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
     setPreservedBuyPointsState(null);
   }
 
+  function setCategories(cats: string[]) {
+    setCategoriesState(cats || []);
+  }
+
+  function setSelectedCategory(c: string | null) {
+    setSelectedCategoryState(c || null);
+  }
+
+  // useNavigate can't be called conditionally; create a small helper that uses window.history as fallback
+  function _navigateTo(path: string) {
+    try {
+      // prefer using history api via location assign when react-router's hook is not available here
+      window.history.pushState({}, '', path);
+      // then dispatch a popstate so Router notices
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    } catch (e) {
+      try { window.location.href = path; } catch (e2) { /* ignore */ }
+    }
+  }
+
   function logout() {
+  try { authService.logout(); } catch (e) { /* ignore */ }
     setUser(null);
     clearCart();
     clearPreservedBuyPoints();
+  void safeToastSuccess('Sessão encerrada');
+    // Navigate to home to avoid 404 on protected routes
+    _navigateTo('/');
+  }
+
+  function clearFilters() {
+    setCategories([]);
+    setSelectedCategory(null);
   }
 
   return (
@@ -113,15 +193,20 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
       addToCart,
       removeFromCart,
       clearCart,
-  showLoginModal,
-  openLoginModal,
-  closeLoginModal,
-  setLoginReturnTo,
-  loginReturnTo,
-  clearLoginReturnTo,
-  preservedBuyPoints: preservedBuyPoints,
-  setPreservedBuyPoints,
-  clearPreservedBuyPoints,
+      showLoginModal,
+      openLoginModal,
+      closeLoginModal,
+      setLoginReturnTo,
+      loginReturnTo,
+      clearLoginReturnTo,
+      preservedBuyPoints,
+      setPreservedBuyPoints,
+      clearPreservedBuyPoints,
+      categories,
+      clearFilters,
+  setCategories,
+  selectedCategory,
+  setSelectedCategory,
   logout,
     }}>
       {children}

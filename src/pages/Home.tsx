@@ -41,14 +41,13 @@ export default function Home() {
         <div className={`grid ${!user ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} gap-12 items-center`}>
           {/* Left Content */}
           <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                Pontos Globais que se Convertem em
-                <span className="text-yellow-300"> Liberdade Financeira</span>
+            <div className="space-y-4 text-center">
+              <h1 className="!text-7xl lg:!text-7xl font-bold leading-tight !m-0">
+                Transforme seus pontos em<br />
+                <span className="text-yellow-300">liberdade financeira</span>
               </h1>
-              <p className="text-xl text-purple-100 leading-relaxed">
-                Na YunY, transformamos complexidade e barreiras em pontos que viram liberdade, 
-                vantagens exclusivas e Bitcoin em segundos – rápido e fácil como fazer um Pix.
+              <p className="text-3xl text-purple-100 leading-relaxed mx-auto max-w-5xl">
+                O programa de fidelidade mais completo do Brasil. Acumule pontos, ganhe cashback e desfrute de benefícios exclusivos.
               </p>
             </div>
 

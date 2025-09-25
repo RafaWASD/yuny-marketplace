@@ -1,0 +1,44 @@
+:root {
+  --yuny-purple: 262 100% 60%;
+  --yuny-yellow: 45 100% 60%;
+  --yuny-blue: 220 100% 60%;
+  --yuny-green: 142 76% 36%;
+  --gradient-start: 262 100% 60%;
+  --gradient-end: 220 100% 60%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Actualización de los colores usando las variables HSL */
+.bg-yuny-gradient {
+  background: linear-gradient(to right, 
+    hsl(var(--gradient-start)),
+    hsl(var(--gradient-end))
+  );
+}
+
+.text-yuny-purple {
+  color: hsl(var(--yuny-purple));
+}
+
+.bg-yuny-purple {
+  background-color: hsl(var(--yuny-purple));
+}
+
+.hover\:bg-yuny-purple:hover {
+  background-color: hsl(var(--yuny-purple));
+}
+
+.border-yuny-purple {
+  border-color: hsl(var(--yuny-purple));
+}
+
+.text-yuny-blue {
+  color: hsl(var(--yuny-blue));
+}
+
+.bg-yuny-blue {
+  background-color: hsl(var(--yuny-blue));
+}
