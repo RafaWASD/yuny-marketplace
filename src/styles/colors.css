@@ -13,14 +13,14 @@ body {
 
 /* Actualización de los colores usando las variables HSL */
 .bg-yuny-gradient {
-  background: linear-gradient(to right, 
-    hsl(var(--gradient-start)),
-    hsl(var(--gradient-end))
-  );
+  background: linear-gradient(to right, hsl(var(--gradient-start)), hsl(var(--gradient-end)) );
 }
 
 .text-yuny-purple {
-  color: hsl(var(--yuny-purple));
+  background:linear-gradient(135deg,hsl(var(--yuny-purple)),hsl(var(--yuny-blue)));
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent
 }
 
 .bg-yuny-purple {

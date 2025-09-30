@@ -5,9 +5,9 @@ import LoginModal from "../components/LoginModal";
 
 export default function RootLayout() {
   return (
-    <div className="w-screen min-w-0 flex flex-col min-h-screen bg-yuny-gradient text-white">
+    <div className="w-screen min-w-0 flex flex-col min-h-screen text-white bg-gray-50">
       <Header />
-  <LoginModal />
+      <LoginModal />
       {/* <Navbar /> */}
       <main className="flex-1 w-full min-w-0">
         <Outlet />

@@ -26,6 +26,7 @@ interface GlobalContextType {
   cart: CartItem[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: number) => void;
+  updateCartItemQuantity: (id: number, quantity: number) => void;
   clearCart: () => void;
   // Global modal control for login
   showLoginModal: boolean;
@@ -185,6 +186,16 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
     setSelectedCategory(null);
   }
 
+  const updateCartItemQuantity = (id: number, quantity: number) => {
+    setCart(prevCart => 
+      prevCart.map(item => 
+        item.id === id 
+          ? { ...item, quantity: Math.max(0, quantity) }
+          : item
+      ).filter(item => item.quantity > 0) // Remove items with quantity 0
+    );
+  };
+
   return (
     <GlobalContext.Provider value={{
       user,
@@ -192,6 +203,7 @@ export function GlobalProvider({ children }: { children: ReactNode }) {
       cart,
       addToCart,
       removeFromCart,
+      updateCartItemQuantity,
       clearCart,
       showLoginModal,
       openLoginModal,

@@ -179,14 +179,6 @@ export default function Header() {
               Inicio
             </NavLink>
             <NavLink
-              to="/products"
-              className={({ isActive }) =>
-                `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
-              }
-            >
-              Produtos
-            </NavLink>
-            <NavLink
               to="/dashboard"
               className={({ isActive }) =>
                 `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
@@ -201,6 +193,14 @@ export default function Header() {
               }
             >
               Comprar Pontos
+            </NavLink>
+            <NavLink
+              to="/products"
+              className={({ isActive }) =>
+                `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
+              }
+            >
+              Marketplace
             </NavLink>
           </div>
         </nav>

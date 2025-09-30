@@ -1,5 +1,5 @@
 :root { font-family: system-ui, Arial, sans-serif; }
-body { margin: 0; background: #0b0d10; color: #e7eaf0; }
+body { margin: 0; color: #e7eaf0; }
 .app { min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto; }
 .header, .footer { padding: 16px 24px; background: #12161c; border-bottom: 1px solid #1e2430; }
 .footer { border-top: 1px solid #1e2430; border-bottom: none; }

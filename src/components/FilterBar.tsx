@@ -25,8 +25,9 @@ export default function FilterBar({ tags, selected, onChange }: FilterBarProps) 
             style={{
               padding: '6px 10px',
               borderRadius: 999,
-              border: selected.includes(tag) ? '2px solid #ffa726' : '1px solid #e0e0e0',
-              background: selected.includes(tag) ? '#fff7ed' : '#fff',
+              border: selected.includes(tag) ? '2px solid #000' : '1px solid #000',
+              background: selected.includes(tag) ? '#000' : '#fff',
+              color: selected.includes(tag) ? '#fff' : '#000',
               cursor: 'pointer',
             }}
           >
