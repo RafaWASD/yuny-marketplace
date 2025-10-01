@@ -81,13 +81,7 @@ export default function Header() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap w-5 h-5 text-white"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg>
               </div>
               <div
-                className="text-2xl font-bold"
-                style={{
-                  background: "linear-gradient(to right, hsl(262, 100%, 60%), hsl(220, 100%, 60%))",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text"
-                }}
+                className="text-2xl font-bold text-yuny-gradient"
               >
                 YunY
               </div>
@@ -195,7 +189,7 @@ export default function Header() {
               Comprar Pontos
             </NavLink>
             <NavLink
-              to="/products"
+              to="/marketplace"
               className={({ isActive }) =>
                 `font-medium text-gray-800 hover:text-purple-600 transition-colors duration-150 ${isActive ? 'text-purple-600' : ''}`
               }

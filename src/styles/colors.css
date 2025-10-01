@@ -16,6 +16,14 @@ body {
   background: linear-gradient(to right, hsl(var(--gradient-start)), hsl(var(--gradient-end)) );
 }
 
+.text-yuny-gradient {
+  background: linear-gradient(to right, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
 .text-yuny-purple {
   background:linear-gradient(135deg,hsl(var(--yuny-purple)),hsl(var(--yuny-blue)));
   background-clip:text;

@@ -31,7 +31,7 @@ export default function BuyPoints() {
   <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
   {/* Left column */}
         <div className="flex flex-col justify-start items-start w-full">
-          <h1 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">Comprar pontos</h1>
+          <h1 className="text-yuny-gradient text-4xl font-extrabold mb-8 text-left">Comprar pontos</h1>
           <div className="mb-8 w-full">
             <label className="font-bold text-gray-700 text-lg mb-2 block text-left" style={{ marginTop: '4%' }}>Quantos pontos você quer comprar?</label>
             <input
@@ -79,7 +79,7 @@ export default function BuyPoints() {
   {/* Right column */}
         <div className="flex flex-col items-stretch w-full">
           <div className="bg-white border border-gray-200 rounded-2xl p-10 shadow-sm min-h-[480px] flex flex-col justify-start">
-            <h2 className="text-2xl font-extrabold mb-8 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">Detalhes do pedido</h2>
+            <h2 className="text-yuny-gradient text-2xl font-extrabold mb-8 text-left">Detalhes do pedido</h2>
             <div className="mb-6">
               <label className="font-bold mb-1 text-gray-700 pb-2 block text-left">Cupom de desconto</label>
               <div className="flex gap-2 w-full">
@@ -99,9 +99,9 @@ export default function BuyPoints() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-gray-400">Total:</span>
-                  <span className="font-bold text-purple-600">${points.toLocaleString('en-US')}</span>
+                  <span className="font-bold text-purple-600">R$ {points.toLocaleString('pt-BR')}</span>
                 </div>
-                <div className="text-xs text-gray-400">1 ponto = $1 USD</div>
+                <div className="text-xs text-gray-400">1 ponto = R$ 1,00</div>
               </div>
             </div>
             <button

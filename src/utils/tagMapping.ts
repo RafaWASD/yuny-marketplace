@@ -28,10 +28,6 @@ export const tagMap: Record<string, TagDetails> = {
     id: 'electronics',
     label: 'Eletrônica'
   },
-  'tablet': {
-    id: 'tablet',
-    label: 'Tablet'
-  },
   'health': {
     id: 'health',
     label: 'Saúde'
@@ -43,6 +39,10 @@ export const tagMap: Record<string, TagDetails> = {
   'nootropics': {
     id: 'nootropics',
     label: 'Nootrópicos'
+  },
+  'tablet': {
+    id: 'tablet',
+    label: 'Tablet'
   },
   'sleep': {
     id: 'sleep',

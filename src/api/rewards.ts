@@ -5,10 +5,10 @@ function delay(ms = 300) { return new Promise((r) => setTimeout(r, ms)); }
 export type Reward = { id: number; title: string; points: number };
 
 const DEFAULT_REWARDS: Reward[] = [
-  { id: 1, title: 'Cashback R$ 50', points: 5 },
-  { id: 2, title: 'Fone Bluetooth Premium', points: 8 },
-  { id: 3, title: 'Vale Compras R$ 100', points: 10 },
-  { id: 4, title: 'Experiência Gastronômica', points: 15 },
+  { id: 1, title: 'Cashback R$ 50', points: 50 },
+  { id: 2, title: 'Fone Bluetooth Premium', points: 80 },
+  { id: 3, title: 'Vale Compras R$ 100', points: 100 },
+  { id: 4, title: 'Experiência Gastronômica', points: 150 },
 ];
 
 export async function listRewards(): Promise<Reward[]> {

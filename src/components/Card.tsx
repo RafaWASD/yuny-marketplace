@@ -14,7 +14,7 @@ interface ProductCardProps {
 
 export default function Card({ id, image, name, description, price, tags }: ProductCardProps) {
   const { addToCart } = useGlobal();
-  const to = `/products/${id}`;
+  const to = `/marketplace/${id}`;
   return (
     <div className="card">
   <Link to={to} className="block" aria-label={`Ver ${name}`}>

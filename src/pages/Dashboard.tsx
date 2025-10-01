@@ -66,7 +66,7 @@ export default function Dashboard() {
     <div className="min-h-[80vh] flex flex-col justify-center py-8">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         <div className="flex flex-col justify-start items-start w-full">
-          <h1 className="text-4xl font-extrabold mb-4 bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-800 bg-clip-text text-transparent text-left">
+          <h1 className="text-yuny-gradient text-4xl font-extrabold mb-4 text-left">
             {user ? `Olá, ${user.name}!` : 'Olá, Novo Usuário!'}
           </h1>
           <p className="text-gray-600 mb-6">Gerencie seus pontos e aproveite seus benefícios</p>

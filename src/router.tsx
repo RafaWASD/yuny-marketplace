@@ -4,7 +4,7 @@ import RootLayout from "./layout/RootLayout";
 
 // Lazy load all pages
 const Home = lazy(() => import("./pages/Home"));
-const Products = lazy(() => import("./pages/Products"));
+const Marketplace = lazy(() => import("./pages/Marketplace"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const BuyPoints = lazy(() => import("./pages/BuyPoints"));
 const Redeem = lazy(() => import("./pages/Redeem"));
@@ -21,8 +21,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<RootLayout />}>
         <Route index element={<Suspense fallback={<LoadingFallback />}><Home /></Suspense>} />
-        <Route path="products" element={<Suspense fallback={<LoadingFallback />}><Products /></Suspense>} />
-        <Route path="products/:id" element={<Suspense fallback={<LoadingFallback />}><ProductDetail /></Suspense>} />
+        <Route path="marketplace" element={<Suspense fallback={<LoadingFallback />}><Marketplace /></Suspense>} />
+        <Route path="marketplace/:id" element={<Suspense fallback={<LoadingFallback />}><ProductDetail /></Suspense>} />
         <Route path="dashboard" element={<Suspense fallback={<LoadingFallback />}><Dashboard /></Suspense>} />
         <Route path="buy-points" element={<Suspense fallback={<LoadingFallback />}><BuyPoints /></Suspense>} />
         <Route path="cart" element={<Suspense fallback={<LoadingFallback />}><Cart /></Suspense>} />
