@@ -35,24 +35,23 @@ export default function Home() {
   }, []);
 
   return (
-    <>
-      {/* Hero principal */}
+    <div className="bg-yuny-gradient min-h-screen">
+  {/* Main hero */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className={`grid ${!user ? 'lg:grid-cols-2' : 'lg:grid-cols-1'} gap-12 items-center`}>
           {/* Left Content */}
           <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                Pontos Globais que se Convertem em
-                <span className="text-yellow-300"> Liberdade Financeira</span>
+            <div className="space-y-4 text-center">
+              <h1 className="!text-7xl lg:!text-7xl font-bold leading-tight !m-0">
+                Transforme seus pontos em<br />
+                <span className="text-yellow-300">liberdade financeira</span>
               </h1>
-              <p className="text-xl text-purple-100 leading-relaxed">
-                Na YunY, transformamos complexidade e barreiras em pontos que viram liberdade, 
-                vantagens exclusivas e Bitcoin em segundos – rápido e fácil como fazer um Pix.
+              <p className="text-3xl text-purple-100 leading-relaxed mx-auto max-w-5xl">
+                O programa de fidelidade mais completo do Brasil. Acumule pontos, ganhe cashback e desfrute de benefícios exclusivos.
               </p>
             </div>
 
-            {/* ...el resto del contenido izquierdo... */}
+            {/* ...the rest of the left content... */}
 
             {/* Features */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
@@ -80,7 +79,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Content - Visual - Solo mostrar si no hay sesión iniciada */}
+          {/* Right Content - Visual - Only show if no session is active */}
           {!user && (
             <div className="relative flex flex-col items-center justify-center h-full">
               <div className="bg-gradient-to-br from-yellow-200 via-yellow-100 to-white rounded-2xl p-8 border border-yellow-300 shadow-lg flex flex-col items-center gap-6">
@@ -105,7 +104,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Listado de productos */}
+  {/* Product listing */}
       <section className="py-8">
         <h2 className="text-4xl font-bold mb-2 text-yellow-300" style={{ marginLeft: '10%', paddingBottom: '2%', paddingTop: '2%' }}>Oportunidades do dia
 </h2>
@@ -145,6 +144,6 @@ export default function Home() {
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

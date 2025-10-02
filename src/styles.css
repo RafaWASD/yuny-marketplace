@@ -1,5 +1,5 @@
 :root { font-family: system-ui, Arial, sans-serif; }
-body { margin: 0; background: #0b0d10; color: #e7eaf0; }
+body { margin: 0; color: #e7eaf0; }
 .app { min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto; }
 .header, .footer { padding: 16px 24px; background: #12161c; border-bottom: 1px solid #1e2430; }
 .footer { border-top: 1px solid #1e2430; border-bottom: none; }
@@ -63,7 +63,7 @@ h1,h2 { margin: 0 0 12px; }
 }
 
 .card-button {
-  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  background: linear-gradient(135deg, #7C3AED, #2563EB);
   color: white;
   border: none;
   padding: 8px 14px;
@@ -74,6 +74,6 @@ h1,h2 { margin: 0 0 12px; }
 }
 
 .card-button:hover {
-  background: linear-gradient(135deg, #4338ca, #2563eb);
+  background: linear-gradient(135deg, #6D28D9, #1D4ED8);
   transform: scale(1.05);
 }

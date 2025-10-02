@@ -1,0 +1,23 @@
+/* Always show scrollbar to prevent layout shift */
+body {
+  overflow-y: scroll;
+}
+
+/* Optional: Style the scrollbar for better appearance */
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 8px;
+  border: 4px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}

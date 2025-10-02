@@ -1,17 +1,18 @@
-// Simulación de una API para obtener productos
+import { tagMap } from '../utils/tagMapping';
+
+// Simulated API for fetching products
 export type Product = {
   id: number;
   image: string;
   name: string;
   description: string;
   price: number;
+  tags?: string[];
 };
 
 export function fetchProducts(): Promise<Product[]> {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     setTimeout(() => {
-      // Simula éxito o error aleatorio
-      if (Math.random() < 0.95) {
         resolve([
           {
             id: 1,
@@ -19,6 +20,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "COLDKIT",
             description: "Software KRUX (Open Source): Com software instalado",
             price: 192,
+            tags: ["software", "hardware"],
           },
           {
             id: 2,
@@ -26,6 +28,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "COLDKIT X",
             description: "Software KRUX (Open Source): Com software instalado.",
             price: 265,
+            tags: ["software"],
           },
           {
             id: 3,
@@ -33,6 +36,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "JADE KIT",
             description: "1 cold Wallet Jade\n1 paper seed 12 a 24 palavras\n2 SeedQR.",
             price: 186,
+            tags: ["hardware", "security"],
           },
           {
             id: 4,
@@ -40,6 +44,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "Air Fryer",
             description: "Cocina saludable con aire caliente.",
             price: 70,
+            tags: ["home", "kitchen"],
           },
           {
             id: 5,
@@ -47,6 +52,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "iPad",
             description: "Tableta de Apple con pantalla Retina.",
             price: 300,
+            tags: ["electronics", "tablet"],
           },
           {
             id: 6,
@@ -54,6 +60,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "Magnesio Dimalato",
             description: "Magnesio Dimalato Foco 100% Puro Ellym Nutrition.",
             price: 59,
+            tags: ["health", "supplements"],
           },
           {
             id: 7,
@@ -61,6 +68,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "Suplemento Nootropico",
             description: "Suplemento Nootropico Cafeina Taurina Foco.",
             price: 88,
+            tags: ["health", "supplements", "nootropics"],
           },
           {
             id: 8,
@@ -68,6 +76,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "Suplemento Neuro+",
             description: "Energetico Estimulante Nootropico Ellym Nutrition.",
             price: 69,
+            tags: ["health", "supplements"],
           },
           {
             id: 9,
@@ -75,6 +84,7 @@ export function fetchProducts(): Promise<Product[]> {
             name: "Melatonina Em Gotas",
             description: "Maracujá Ellym Nutrition Kit 3un 30ml.",
             price: 107,
+            tags: ["health","sleep"],
           },
           {
             id: 10,
@@ -82,11 +92,9 @@ export function fetchProducts(): Promise<Product[]> {
             name: "Kit Nootropico",
             description: "Memoria Foco Trabalho Treino Ellym Sem sabor.",
             price: 119,
+            tags: ["health", "nootropics"],
           }
         ]);
-      } else {
-        reject(new Error("Não foi possível carregar os produtos. Tente novamente."));
-      }
     }, 1200);
   });
 }

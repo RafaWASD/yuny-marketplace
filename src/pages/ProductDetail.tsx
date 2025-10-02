@@ -1,5 +1,6 @@
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { safeToastSuccess } from '../utils/toast';
 import type { Product } from "../api/products";
 import { fetchProducts } from "../api/products";
 import { useGlobal } from "../context/GlobalContext";
@@ -34,6 +35,7 @@ export default function ProductDetail() {
   function handleAdd() {
     if (!product) return;
     addToCart({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 });
+  void safeToastSuccess('Produto adicionado ao carrinho');
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   }
@@ -46,7 +48,8 @@ export default function ProductDetail() {
       return;
     }
     // logged in: add and go to checkout
-    addToCart({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 });
+  addToCart({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 });
+  void safeToastSuccess('Produto adicionado ao carrinho');
     navigate('/checkout');
   }
 
